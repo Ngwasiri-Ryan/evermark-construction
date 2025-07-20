@@ -1,3 +1,17 @@
+import { Hero } from "@/components/home/Hero";
+import { ProjectsPreview } from "@/components/home/ProjectsPreview";
+import { ServicesOverview } from "@/components/home/ServicesOverview";
+import { Stats } from "@/components/home/Stats";
+import { Testimonials } from "@/components/home/Testimonials";
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col">
+      <Hero />
+      <ServicesOverview />
+      <Stats />
+      <ProjectsPreview />
+      <Testimonials />
+    </div>
+  );
 }
