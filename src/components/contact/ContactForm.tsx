@@ -32,7 +32,7 @@ const initialState = {
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <Button type="submit" disabled={pending} className="w-full">
+    <Button type="submit" disabled={pending} className="w-full" size="lg">
       {pending ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
       Send Message
     </Button>
@@ -47,14 +47,14 @@ export default function ContactForm() {
 
   if (state.type === 'success' && state.analysis) {
     return (
-        <Card>
+        <Card className="border-2 border-accent/50 shadow-xl">
             <CardHeader>
-                <CardTitle className="flex items-center gap-2"><Sparkles className="text-accent" /> AI Analysis Complete</CardTitle>
-                <CardDescription>We've analyzed your message. Here's what we understand.</CardDescription>
+                <CardTitle className="flex items-center gap-2 text-2xl"><Sparkles className="text-accent" /> AI Analysis Complete</CardTitle>
+                <CardDescription className="text-lg">We've analyzed your message. Here's what we understand.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
                 {state.analysis.actionNeeded === 'requestMoreDetails' ? (
-                    <Alert>
+                    <Alert variant="destructive">
                         <Lightbulb className="h-4 w-4" />
                         <AlertTitle>We need a few more details!</AlertTitle>
                         <AlertDescription>
@@ -85,33 +85,33 @@ export default function ContactForm() {
   }
 
   return (
-    <Card>
+    <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>Send us a message</CardTitle>
-        <CardDescription>Our AI assistant will analyze your request for a faster response.</CardDescription>
+        <CardTitle className="text-3xl">Send us a message</CardTitle>
+        <CardDescription className="text-lg">Our AI assistant will analyze your request for a faster response.</CardDescription>
       </CardHeader>
       <CardContent>
-        <form action={formAction} className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="space-y-2">
-              <Label htmlFor="name">Name</Label>
-              <Input id="name" {...register("name")} />
-              {errors.name && <p className="text-sm text-destructive">{errors.name.message}</p>}
+        <form action={formAction} className="space-y-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="relative">
+              <Input id="name" {...register("name")} placeholder=" " className="peer"/>
+              <Label htmlFor="name" className="absolute left-3 top-2 text-muted-foreground transition-all duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-primary">Name</Label>
+              {errors.name && <p className="text-sm text-destructive mt-1">{errors.name.message}</p>}
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" {...register("email")} />
-              {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+            <div className="relative">
+              <Input id="email" type="email" {...register("email")} placeholder=" " className="peer" />
+              <Label htmlFor="email" className="absolute left-3 top-2 text-muted-foreground transition-all duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-primary">Email</Label>
+              {errors.email && <p className="text-sm text-destructive mt-1">{errors.email.message}</p>}
             </div>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="phone">Phone (Optional)</Label>
-            <Input id="phone" type="tel" {...register("phone")} />
+          <div className="relative">
+            <Input id="phone" type="tel" {...register("phone")} placeholder=" " className="peer"/>
+            <Label htmlFor="phone" className="absolute left-3 top-2 text-muted-foreground transition-all duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-primary">Phone (Optional)</Label>
           </div>
-          <div className="space-y-2">
-            <Label htmlFor="message">Message</Label>
-            <Textarea id="message" {...register("message")} rows={5} />
-            {errors.message && <p className="text-sm text-destructive">{errors.message.message}</p>}
+          <div className="relative">
+            <Textarea id="message" {...register("message")} rows={5} placeholder=" " className="peer" />
+            <Label htmlFor="message" className="absolute left-3 top-2 text-muted-foreground transition-all duration-300 peer-placeholder-shown:top-5 peer-placeholder-shown:-translate-y-1/2 peer-placeholder-shown:text-base peer-focus:top-2 peer-focus:-translate-y-0 peer-focus:text-xs peer-focus:text-primary">Message</Label>
+            {errors.message && <p className="text-sm text-destructive mt-1">{errors.message.message}</p>}
           </div>
           <SubmitButton />
            {state.type === "error" && (

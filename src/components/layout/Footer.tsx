@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Building2, Mail, Phone } from "lucide-react";
+import { Building2, Mail, Phone, Facebook, Twitter, Instagram, Linkedin } from "lucide-react";
 
 const navLinks = [
   { href: "/about", label: "About Us" },
@@ -12,16 +12,22 @@ const navLinks = [
 export function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
-      <div className="container py-12 max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="container py-12 lg:py-20 max-w-7xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Building2 className="h-8 w-8 text-accent" />
               <span className="text-2xl font-bold font-headline">Evermark</span>
             </Link>
             <p className="text-sm text-primary-foreground/80">
-              If you dream it; We can build it.
+              Building the future, one project at a time. If you dream it, we can build it.
             </p>
+            <div className="flex space-x-4 mt-6">
+                <a href="#" className="text-primary-foreground/80 hover:text-accent transition-colors"><Facebook /></a>
+                <a href="#" className="text-primary-foreground/80 hover:text-accent transition-colors"><Twitter /></a>
+                <a href="#" className="text-primary-foreground/80 hover:text-accent transition-colors"><Instagram /></a>
+                <a href="#" className="text-primary-foreground/80 hover:text-accent transition-colors"><Linkedin /></a>
+            </div>
           </div>
 
           <div>
@@ -42,10 +48,10 @@ export function Footer() {
           <div>
             <h3 className="text-lg font-semibold font-headline mb-4">Services</h3>
             <ul className="space-y-2 text-sm text-primary-foreground/80">
-                <li>Architectural Plans</li>
-                <li>Structural Calculations</li>
-                <li>Cost Estimates</li>
-                <li>Site Supervision</li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Architectural Plans</Link></li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Structural Calculations</Link></li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Cost Estimates</Link></li>
+                <li><Link href="/services" className="hover:text-accent transition-colors">Site Supervision</Link></li>
             </ul>
           </div>
 

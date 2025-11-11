@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 
 const stats = [
@@ -30,7 +30,7 @@ function AnimatedCounter({ end, suffix = "" }: { end: number; suffix?: string })
   }, [end]);
 
   return (
-    <p className="text-4xl md:text-5xl font-bold font-headline text-accent">
+    <p className="text-4xl md:text-5xl lg:text-6xl font-bold font-headline text-accent">
       {count}{suffix}
     </p>
   );
@@ -48,8 +48,10 @@ export function Stats() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {stats.map((stat) => (
             <div key={stat.label} className="flex flex-col items-center">
-              {inView && <AnimatedCounter end={stat.value} suffix={stat.suffix} />}
-              <p className="mt-2 text-sm md:text-base text-primary-foreground/80">{stat.label}</p>
+              {inView ? <AnimatedCounter end={stat.value} suffix={stat.suffix} /> : 
+                <p className="text-4xl md:text-5xl lg:text-6xl font-bold font-headline text-accent">0{stat.suffix}</p>
+              }
+              <p className="mt-2 text-base md:text-lg text-primary-foreground/80">{stat.label}</p>
             </div>
           ))}
         </div>

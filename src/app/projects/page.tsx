@@ -6,14 +6,14 @@ import { Card, CardContent } from "@/components/ui/card";
 import Image from "next/image";
 
 const allProjects = [
-  { category: "Residential", title: "Modern Family Home", image: "https://placehold.co/600x400.png", hint: "modern house" },
-  { category: "Commercial", title: "Downtown Office Complex", image: "https://placehold.co/600x400.png", hint: "office building" },
-  { category: "Residential", title: "Lakeside Villa", image: "https://placehold.co/600x400.png", hint: "luxury villa" },
-  { category: "Retail", title: "City Center Boutique", image: "https://placehold.co/600x400.png", hint: "retail store" },
-  { category: "Commercial", title: "Tech Park Campus", image: "https://placehold.co/600x400.png", hint: "corporate campus" },
-  { category: "Residential", title: "Suburban Townhouses", image: "https://placehold.co/600x400.png", hint: "townhouses" },
-  { category: "Retail", title: "Shopping Mall Extension", image: "https://placehold.co/600x400.png", hint: "shopping mall" },
-  { category: "Commercial", title: "Skyscraper Hotel", image: "https://placehold.co/600x400.png", hint: "modern hotel" },
+  { category: "Residential", title: "Modern Family Home", image: "https://picsum.photos/seed/1/600/400", hint: "modern house" },
+  { category: "Commercial", title: "Downtown Office Complex", image: "https://picsum.photos/seed/2/600/400", hint: "office building" },
+  { category: "Residential", title: "Lakeside Villa", image: "https://picsum.photos/seed/3/600/400", hint: "luxury villa" },
+  { category: "Retail", title: "City Center Boutique", image: "https://picsum.photos/seed/4/600/400", hint: "retail store" },
+  { category: "Commercial", title: "Tech Park Campus", image: "https://picsum.photos/seed/5/600/400", hint: "corporate campus" },
+  { category: "Residential", title: "Suburban Townhouses", image: "https://picsum.photos/seed/6/600/400", hint: "townhouses" },
+  { category: "Retail", title: "Shopping Mall Extension", image: "https://picsum.photos/seed/7/600/400", hint: "shopping mall" },
+  { category: "Commercial", title: "Skyscraper Hotel", image: "https://picsum.photos/seed/8/600/400", hint: "modern hotel" },
 ];
 
 const categories = ["All", "Residential", "Commercial", "Retail"];
@@ -28,7 +28,7 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <section className="bg-primary text-primary-foreground py-20">
+      <section className="bg-primary text-primary-foreground py-20 md:py-32">
         <div className="container max-w-7xl text-center">
           <h1 className="text-4xl md:text-5xl font-bold font-headline">Our Portfolio</h1>
           <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto text-primary-foreground/80">
@@ -44,7 +44,7 @@ export default function ProjectsPage() {
                 key={category}
                 variant={filter === category ? "default" : "outline"}
                 onClick={() => setFilter(category)}
-                className="capitalize"
+                className="capitalize rounded-full px-6"
               >
                 {category}
               </Button>
@@ -53,18 +53,19 @@ export default function ProjectsPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredProjects.map((project, index) => (
-              <Card key={`${project.title}-${index}`} className="overflow-hidden group">
+              <Card key={`${project.title}-${index}`} className="overflow-hidden group border-2 border-transparent hover:border-primary transition-all duration-300 shadow-md hover:shadow-xl">
                  <div className="relative h-60 w-full">
                     <Image
-                    src={project.image}
-                    alt={project.title}
-                    layout="fill"
-                    objectFit="cover"
-                    className="transition-transform duration-300 group-hover:scale-105"
-                    data-ai-hint={project.hint}
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      objectFit="cover"
+                      className="transition-transform duration-300 group-hover:scale-105"
+                      data-ai-hint={project.hint}
                     />
+                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                  </div>
-                <CardContent className="p-6">
+                <CardContent className="p-6 bg-background">
                   <p className="text-sm text-accent font-semibold mb-1">{project.category}</p>
                   <h3 className="text-xl font-bold font-headline">{project.title}</h3>
                 </CardContent>

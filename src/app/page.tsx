@@ -3,6 +3,7 @@ import { ProjectsPreview } from "@/components/home/ProjectsPreview";
 import { ServicesOverview } from "@/components/home/ServicesOverview";
 import { Stats } from "@/components/home/Stats";
 import { Testimonials } from "@/components/home/Testimonials";
+import { CtaBanner } from "@/components/home/CtaBanner";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Stats />
       <ProjectsPreview />
       <Testimonials />
+      <CtaBanner />
     </div>
   );
 }
